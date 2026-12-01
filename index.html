@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skornir // espacio personal</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060d;--panel:#0f0c1a;--yellow:#fcee0a;--cyan:#00f0ff;--pink:#ff2a6d;--text:#d8d6e8;--dim:#7d7a96;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Share Tech Mono",ui-monospace,monospace;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(600px 400px at 85% 10%,rgba(255,42,109,.16),transparent),radial-gradient(700px 500px at 5% 60%,rgba(0,240,255,.1),transparent)}
+body.psycho{animation:psy .3s infinite steps(2)}
+@keyframes psy{0%{filter:none}50%{filter:hue-rotate(150deg) invert(.88) contrast(1.3)}}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;margin:0;line-height:1.05}
+a{color:var(--cyan)}
+a:focus-visible,button:focus-visible,label:focus-within,input:focus-visible,textarea:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;padding:12px max(20px,5vw);background:rgba(7,6,13,.92);backdrop-filter:blur(6px);border-bottom:1px solid #2a2540}
+nav b{font-family:"Chakra Petch";color:var(--yellow);margin-right:auto;font-size:1.1rem}
+nav a{color:var(--text);text-decoration:none}
+nav a:hover{color:var(--cyan)}
+.ed{font:inherit;background:none;border:1px solid var(--yellow);color:var(--yellow);padding:2px 10px;cursor:pointer}
+.ed:active{background:var(--yellow);color:#000}
+main{max-width:1000px;margin:0 auto;padding:0 max(20px,5vw)}
+section{padding:72px 0 8px}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);color:var(--yellow);margin-bottom:26px;border-left:6px solid var(--pink);padding-left:14px}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;padding:60px 0}
+.boot{color:var(--dim);font-size:.9rem;min-height:6.8em;white-space:pre-wrap}
+.boot em{color:var(--cyan);font-style:normal}
+.glitch{font-size:clamp(3.4rem,15vw,9rem);font-weight:700;color:var(--yellow);position:relative;display:inline-block;letter-spacing:-.02em;margin:12px 0;align-self:flex-start}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;overflow:hidden}
+.glitch::before{color:var(--cyan);transform:translate(-3px,0);clip-path:inset(0 0 100% 0);animation:g1 3.2s infinite steps(1)}
+.glitch::after{color:var(--pink);transform:translate(3px,0);clip-path:inset(100% 0 0 0);animation:g2 2.7s infinite steps(1)}
+@keyframes g1{0%,88%,100%{clip-path:inset(0 0 100% 0)}90%{clip-path:inset(10% 0 55% 0);transform:translate(-6px,0)}94%{clip-path:inset(40% 0 30% 0);transform:translate(4px,0)}}
+@keyframes g2{0%,80%,100%{clip-path:inset(100% 0 0 0)}83%{clip-path:inset(55% 0 20% 0);transform:translate(6px,0)}91%{clip-path:inset(80% 0 5% 0);transform:translate(-4px,0)}}
+.lead{max-width:56ch;font-size:1.1rem}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{font:700 1rem "Chakra Petch";text-decoration:none;color:#000;background:var(--yellow);padding:12px 26px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));border:0;cursor:pointer;display:inline-block}
+.btn.alt{background:var(--cyan)}
+.btn:hover{background:var(--pink);color:#fff}
+.sheet{margin-top:30px;max-width:520px;border:1px solid var(--cyan);padding:16px 20px;background:rgba(0,240,255,.05);display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:.92rem}
+.sheet dt{color:var(--dim)}.sheet dd{margin:0;color:var(--cyan)}
+.bar{height:10px;border:1px solid var(--pink);margin-top:7px}.bar i{display:block;height:100%;width:68%;background:repeating-linear-gradient(90deg,var(--pink) 0 8px,transparent 8px 11px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid #2a2540;padding:22px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));position:relative;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.card h3{font-size:1.25rem;color:var(--cyan);margin-bottom:8px}
+.card p{margin:0 0 12px;font-size:.95rem}
+.card .pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:.78rem;border:1px solid var(--pink);color:var(--pink);padding:1px 8px;margin:0 6px 6px 0}
+.status{color:var(--dim);font-size:.82rem}
+.status::before{content:"● ";color:var(--yellow)}
+.status.p::before{content:""}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--panel);border:1px solid var(--cyan);color:var(--cyan);padding:4px 12px}
+.term{background:#000;border:1px solid var(--cyan);padding:18px;color:var(--cyan);overflow-x:auto;margin-top:26px;box-shadow:0 0 22px rgba(0,240,255,.12)}
+.term span{color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font:inherit;background:none;border:1px solid var(--cyan);color:var(--cyan);padding:3px 14px;cursor:pointer}
+.chip.on,.chip:hover{background:var(--cyan);color:#000}
+.admin{display:none;border:1px dashed var(--yellow);padding:14px;margin-bottom:16px;gap:10px;flex-wrap:wrap;align-items:center}
+body.edit .admin{display:flex}
+input[type=text],textarea{font:inherit;background:#000;color:var(--text);border:1px solid var(--cyan);padding:8px 10px;width:100%;max-width:340px}
+textarea{max-width:none;min-height:90px;resize:vertical}
+.stash{display:grid;gap:16px}
+.feat{grid-column:1/-1;border-color:var(--yellow)}
+.feat h3{color:var(--yellow);font-size:1.6rem}
+.feat ul{margin:0 0 14px;padding-left:20px;font-size:.95rem}
+.feat li{margin-bottom:6px}
+.feat li b{color:var(--cyan);font-weight:400}
+.admin.col{flex-direction:column;align-items:stretch}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--yellow);color:#000;font:700 1rem "Chakra Petch";padding:10px 22px;z-index:60;display:none;max-width:90vw;text-align:center}
+footer{max-width:1000px;margin:80px auto 0;padding:24px max(20px,5vw) 40px;border-top:1px solid #2a2540;color:var(--dim);font-size:.85rem}
+/* cursor cyberpunk */
+:root{--cur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 3 L3 22 L8.5 17 L12.5 25 L16 23.3 L12 15.5 L19.5 15.5 Z' fill='%23fcee0a' stroke='%2300f0ff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3,auto;--curp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='8' fill='none' stroke='%23ff2a6d' stroke-width='2'/%3E%3Cpath d='M14 2v6M14 20v6M2 14h6M20 14h6' stroke='%2300f0ff' stroke-width='2'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23fcee0a'/%3E%3C/svg%3E") 14 14,pointer}
+html,body{cursor:var(--cur)}
+a,button,.btn,.chip,.ed,label{cursor:var(--curp)!important}
+.pulse{position:fixed;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid var(--cyan);border-radius:50%;pointer-events:none;z-index:70;animation:pul .5s ease-out forwards}
+@keyframes pul{to{transform:scale(3.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.glitch::before,.glitch::after,body.psycho{animation:none}html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<nav><b>SKORNIR</b><a href="#sobre-mi">Sobre mí</a><a href="#portfolio">Portfolio</a><a href="#en-proceso">En proceso</a><a href="#ciberseguridad">Ciberseguridad</a><a href="#contacto">Contacto</a><button class="ed" id="ed" title="Pulsa para ganar eurodólares">€$ 0</button></nav>
+<main>
+<header class="hero">
+  <div class="boot" id="boot" aria-hidden="true"></div>
+  <h1 class="glitch" data-t="SKORNIR">SKORNIR</h1>
+  <p class="lead">Ciberseguridad, CTFs, forense digital y todo lo que me gusta construir. Netrunner de día, leyenda de Night City de noche.</p>
+  <dl class="sheet"><dt>Alias</dt><dd>Skornir</dd><dt>Clase</dt><dd>Netrunner en formación</dd><dt>Base</dt><dd>Night City (o eso dicen)</dd><dt>Perks</dt><dd>Forense · Threat Intel · Soporte técnico</dd><dt>Amenaza</dt><dd><div class="bar"><i></i></div></dd></dl>
+  <div class="btns"><a class="btn" href="#portfolio">Ver gigs</a><a class="btn alt" href="#contacto">Contacto</a></div>
+</header>
+
+<section id="sobre-mi">
+  <h2>Sobre mí</h2>
+  <p class="lead">Soy Skornir, técnico de soporte reconvertido a ciberseguridad y con muchas ganas de seguir aprendiendo. Quiero seguir formándome, sobre todo en análisis forense, red team y white box. Entre gig y gig me encontrarás con retos de blue team, videojuegos y algún experimento raro.</p>
+</section>
+
+<section id="portfolio">
+  <h2>Portfolio</h2>
+  <div class="grid">
+    <article class="card feat"><h3>Skorvane</h3><p>Suite de triaje de ciberseguridad y análisis de amenazas en Python. Centraliza en una sola interfaz la inspección rápida de archivos sospechosos, procesos en memoria y phishing visual (como códigos QR), combinando inteligencia de amenazas con análisis asistido por IA para dar un diagnóstico claro y accionable en segundos.</p><ul><li><b>Archivos y URLs:</b> calcula hashes SHA-256/MD5 en local y consulta su reputación en VirusTotal sin ejecutar el binario.</li><li><b>Procesos y memoria:</b> con psutil cruza la ubicación (AppData, Temp), la firma digital Authenticode y las conexiones a IPs externas.</li><li><b>Phishing visual:</b> OpenCV, pyzbar y OCR sacan las URLs de QR e imágenes y las pasan al motor de reputación.</li><li><b>Skorvane AI:</b> manda a Gemini solo el informe técnico en texto, nunca el binario ni datos sensibles, y propone los siguientes pasos de defensa.</li><li><b>Red y puertos:</b> escáner de puertos y servicios, locales o remotos, en tiempo real para detectar configuraciones vulnerables o accesos no autorizados, con reportes categorizados para cerrar brechas antes de que las exploten.</li></ul><span class="tag">Python</span><span class="tag">VirusTotal</span><span class="tag">psutil</span><span class="tag">Escáner de puertos</span><span class="tag">OpenCV</span><span class="tag">OCR</span><span class="tag">Gemini</span><span class="tag">.exe portátil</span><div class="status">Gig estrella · el contrato más gordo</div></article>
+    <article class="card"><h3>SmokeLoader Threat Intelligence Pipeline</h3><p>Laboratorio para diseccionar SmokeLoader y convertir lo que suelta en inteligencia accionable.</p><span class="tag">MISP</span><span class="tag">ELK</span><span class="tag">Threat Intel</span><div class="status">Gig completado · ICE roto, datos extraídos</div></article>
+    <article class="card"><h3>Retos de forense en BTLO</h3><p>Investigaciones de digital forensics en Blue Team Labs Online: evidencias, líneas de tiempo y reconstrucción de incidentes.</p><span class="tag">DFIR</span><span class="tag">Blue Team</span><div class="status">Gig en curso · nivel de amenaza: medio</div></article>
+    <article class="card"><h3>Bot de rol para Discord</h3><p>Bot propio con la API de Anthropic que hace de narrador para rolear por escrito con amigos.</p><span class="tag">Discord</span><span class="tag">API</span><span class="tag">IA</span><div class="status">Gig en construcción · narrador en pruebas</div></article>
+    </div>
+</section>
+
+<section id="en-proceso">
+  <h2>En proceso</h2>
+  <div class="grid">
+    <article class="card"><h3>Survival 3D · Unity y Unreal Engine</h3><p>Prototipo de videojuego 3D de supervivencia en Unity (C#), planteado con una arquitectura modular para poder portarlo más adelante a Unreal Engine. Líneas de trabajo: sistemas de supervivencia (necesidades del jugador, recursos y crafteo), IA de entidades, generación del mundo y optimización del pipeline de assets.</p><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Unreal Engine</span><span class="tag">Gamedev</span><div class="status">Gig en desarrollo · fase de prototipo</div></article>
+    <article class="card"><h3>Taller de fabricación aditiva 3D</h3><p>Flujo completo de impresión FDM con una Elegoo Centauri Carbon 2: preparación de modelos en el slicer, ajuste de parámetros para PLA y producción de figuras, logos y props de videojuegos.</p><span class="tag">FDM</span><span class="tag">PLA</span><span class="tag">Slicer</span><span class="tag">Modelado 3D</span><div class="status">Taller montado · impresora en marcha</div></article>
+    <article class="card"><h3>Honeypot Lab: cazando atacantes</h3><p>Investigación planificada: desplegar un honeypot SSH en un entorno aislado, centralizar sus logs en ELK y analizar el tráfico capturado. Objetivo: crear reglas de detección mapeadas a MITRE ATT&amp;CK y publicar un informe con los patrones de ataque observados.</p><span class="tag">Honeypot</span><span class="tag">ELK</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Threat Intel</span><div class="status">Gig planificado · cebo en preparación</div></article>
+  </div>
+</section>
+
+<section id="ciberseguridad">
+  <h2>Ciberseguridad</h2>
+  <div class="tags"><span>Threat Intelligence</span><span>Análisis de malware</span><span>Forense digital</span><span>CTF</span><span>SIEM / ELK</span><span>MISP</span><span>Soporte técnico</span></div>
+  <div class="term"><span>skornir@nightcity:~$</span> ls writeups/<br>
+  <span>// aquí irán tus write-ups, notas y herramientas</span><br>
+  <span>skornir@nightcity:~$</span> sudo hackear --el-planeta<br>
+  <span>skornir is not in the sudoers file. Este incidente será reportado.</span><br>
+  <span>skornir@nightcity:~$</span> _</div>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <p class="lead">Si tienes un contrato, un reto o ganas de charlar sobre ciberseguridad, escríbeme.</p>
+  <div class="btns"><a class="btn alt" href="https://x.com/Vuukasiin" target="_blank" rel="noopener noreferrer">Escríbeme en X</a></div>
+</section>
+</main>
+<footer>© 2026 Skornir · hecho en Night City · pista: ↑ ↑ ↓ ↓ ← → ← → B A</footer>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function toast(m,ms){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},ms||3500)}
+/* arranque tipo terminal */
+var lines=["> iniciando sistema...","> saltando el ICE... <em>ok</em>","> cargando perfil: <em>skornir</em>","> conexión segura establecida _"],b=$("boot"),i=0,j=0;
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){b.innerHTML=lines.join("\n")}
+else(function t(){if(i>=lines.length)return;var l=lines[i];j++;b.innerHTML=lines.slice(0,i).join("\n")+(i?"\n":"")+l.slice(0,j);if(j>=l.length){i++;j=0;setTimeout(t,380)}else setTimeout(t,20)})();
+/* eurodólares */
+var eur=0;$("ed").onclick=function(){eur+=25;this.textContent="€$ "+eur;if(eur===500)toast("Ya puedes pagarte ese cromo. No preguntes de dónde sale.");if(eur===2077)toast("€$ 2077. Eres una leyenda de Night City.")};
+/* pulso al hacer clic */
+document.addEventListener("click",function(e){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var r=document.createElement("span");r.className="pulse";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.appendChild(r);setTimeout(function(){r.remove()},500)});
+/* konami */
+var K=[38,38,40,40,37,39,37,39,66,65],ki=0;
+document.addEventListener("keydown",function(e){ki=(e.keyCode===K[ki])?ki+1:(e.keyCode===K[0]?1:0);if(ki===K.length){ki=0;document.body.classList.add("psycho");toast("¡CIBERPSICOSIS DETECTADA! Llamando a los de Trauma Team...",5000);setTimeout(function(){document.body.classList.remove("psycho")},5000)}});
+})();
+</script>
+</body>
+</html>

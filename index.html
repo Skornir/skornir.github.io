@@ -80,6 +80,18 @@ html,body{cursor:var(--cur)}
 a,button,.btn,.chip,.ed,label{cursor:var(--curp)!important}
 .pulse{position:fixed;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid var(--cyan);border-radius:50%;pointer-events:none;z-index:70;animation:pul .5s ease-out forwards}
 @keyframes pul{to{transform:scale(3.5);opacity:0}}
+body.matrix{filter:hue-rotate(95deg) saturate(1.3)}
+body.party{animation:rb 1.2s linear infinite}
+@keyframes rb{from{filter:hue-rotate(0)}to{filter:hue-rotate(360deg)}}
+.flat{position:fixed;inset:0;background:#000;z-index:90;display:grid;place-items:center;color:var(--pink);font:700 1.6rem "Chakra Petch",sans-serif;text-align:center;transition:opacity .6s}
+.flat i{display:block;height:2px;background:var(--pink);width:min(80vw,500px);margin:16px auto;transform-origin:left;animation:fl 1.6s linear forwards}
+@keyframes fl{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.flat span{font:400 .9rem "Share Tech Mono",monospace;color:var(--dim)}
+nav b,.bar{cursor:var(--curp)!important}
+.term .row{display:flex;gap:8px;align-items:center}
+.term .row input{flex:1;min-width:0;max-width:none;width:auto;background:transparent;border:0;padding:0;color:var(--yellow);font:inherit}
+#out{max-height:240px;overflow-y:auto;margin-bottom:6px;white-space:pre-wrap}
+@media (prefers-reduced-motion:reduce){body.party,body.matrix{animation:none}.flat i{animation:none}}
 @media (prefers-reduced-motion:reduce){.glitch::before,.glitch::after,body.psycho{animation:none}html{scroll-behavior:auto}.card{transition:none}}
 </style>
 </head>
@@ -121,11 +133,7 @@ a,button,.btn,.chip,.ed,label{cursor:var(--curp)!important}
 <section id="ciberseguridad">
   <h2>Ciberseguridad</h2>
   <div class="tags"><span>Threat Intelligence</span><span>Análisis de malware</span><span>Forense digital</span><span>CTF</span><span>SIEM / ELK</span><span>MISP</span><span>Soporte técnico</span></div>
-  <div class="term"><span>skornir@nightcity:~$</span> ls writeups/<br>
-  <span>// aquí irán tus write-ups, notas y herramientas</span><br>
-  <span>skornir@nightcity:~$</span> sudo hackear --el-planeta<br>
-  <span>skornir is not in the sudoers file. Este incidente será reportado.</span><br>
-  <span>skornir@nightcity:~$</span> _</div>
+  <div class="term" id="term"><div id="out"><span>Terminal de Skornir. Escribe</span> help <span>para ver los comandos.</span></div><div class="row"><span>skornir@nightcity:~$</span><input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal de comandos"></div></div>
 </section>
 
 <section id="contacto">
@@ -145,13 +153,82 @@ function toast(m,ms){var t=$("toast");t.textContent=m;t.style.display="block";cl
 var lines=["> iniciando sistema...","> saltando el ICE... <em>ok</em>","> cargando perfil: <em>skornir</em>","> conexión segura establecida _"],b=$("boot"),i=0,j=0;
 if(matchMedia("(prefers-reduced-motion:reduce)").matches){b.innerHTML=lines.join("\n")}
 else(function t(){if(i>=lines.length)return;var l=lines[i];j++;b.innerHTML=lines.slice(0,i).join("\n")+(i?"\n":"")+l.slice(0,j);if(j>=l.length){i++;j=0;setTimeout(t,380)}else setTimeout(t,20)})();
+/* secretos */
+document.documentElement.appendChild($("toast"));
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var ALL=["konami","eur500","eur2077","titulo","neon","idle","fondo","clicder","gig","amenaza","pestana","consola","hack","ice","netrunner","cromo","choom","preem","flatline","matrix","party","skorvane","iddqd","t-sudo","t-nmap","t-secreto","t-coffee","t-rm","t-ping","t-exit"],got={};
+function mark(id){got[id]=1;return "["+Object.keys(got).length+"/"+ALL.length+"]"}
+function egg(id,m,ms){toast(m+"  "+mark(id),ms||4200)}
+function psy(ms){document.body.classList.add("psycho");setTimeout(function(){document.body.classList.remove("psycho")},ms)}
+function matrixFx(){document.body.classList.add("matrix");
+ if(!RM){var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55;opacity:.8";document.documentElement.appendChild(c);c.width=innerWidth;c.height=innerHeight;var x=c.getContext("2d"),cols=Math.floor(c.width/16),y=[];
+ for(var i=0;i<cols;i++)y[i]=Math.random()*-50;
+ var h=setInterval(function(){x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.12)";x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation="source-over";x.fillStyle="#00ff9c";x.font="14px monospace";
+  for(var i=0;i<cols;i++){x.fillText(String.fromCharCode(0x30A0+Math.random()*90),i*16,y[i]*16);if(y[i]*16>c.height&&Math.random()>.97)y[i]=0;y[i]++}},50);
+ setTimeout(function(){clearInterval(h);c.remove()},6000)}
+ setTimeout(function(){document.body.classList.remove("matrix")},6000)}
+function flatFx(){var d=document.createElement("div");d.className="flat";d.innerHTML="<div><b>SEÑAL PERDIDA</b><i></i><span>Reconectando...</span></div>";document.documentElement.appendChild(d);setTimeout(function(){d.style.opacity="0"},2600);setTimeout(function(){d.remove()},3300)}
+var W={
+ hack:function(){egg("hack","ACCESO CONCEDIDO. Es broma: aquí los exploits se curran.")},
+ ice:function(){egg("ice","ICE detectado. Ataque cancelado: sin contrato no se trabaja.")},
+ netrunner:function(){egg("netrunner","Netrunner confirmado: +10 curiosidad, -10 horas de sueño.")},
+ cromo:function(){egg("cromo","Cromo instalado. Efecto secundario: ver vulnerabilidades en todas partes.")},
+ choom:function(){egg("choom","Choom detectado. Abrazo virtual enviado.")},
+ preem:function(){egg("preem","Preem. Muy preem.")},
+ flatline:function(){flatFx();setTimeout(function(){egg("flatline","Señal recuperada. Esta vez te salvas.")},3400)},
+ matrix:function(){matrixFx();egg("matrix","Modo verde activado. Duración: 6 segundos.")},
+ party:function(){document.body.classList.add("party");setTimeout(function(){document.body.classList.remove("party")},5000);egg("party","Modo fiesta en Night City. Duración: 5 segundos.")},
+ skorvane:function(){egg("skorvane","Skorvane AI: analiza hashes, procesos y QR sin subir tu binario.")},
+ iddqd:function(){egg("iddqd","Modo dios activado. Mentira: eso es de otro juego.")}
+};
+var buf="";
+document.addEventListener("keydown",function(e){
+ var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA")return;
+ if(e.key==="?"){var n=Object.keys(got).length;toast(n===ALL.length?"100%. Eres una leyenda de Night City.":"Secretos encontrados: "+n+"/"+ALL.length+". Sigue buscando, choom.");return}
+ if(!e.key||e.key.length!==1||e.ctrlKey||e.metaKey||e.altKey)return;
+ buf=(buf+e.key.toLowerCase()).slice(-12);
+ for(var w in W){if(buf.slice(-w.length)===w){buf="";W[w]();break}}
+});
+var NEON=[["#fcee0a","Amarillo clásico"],["#39ff14","Verde tóxico"],["#ff2a6d","Rosa neón"],["#b967ff","Violeta cromo"],["#ff7a00","Naranja corporativo"]],ni=0;
+document.querySelector("nav b").addEventListener("click",function(){ni=(ni+1)%NEON.length;document.documentElement.style.setProperty("--yellow",NEON[ni][0]);egg("neon","Neón: "+NEON[ni][1])});
+var h1=document.querySelector(".glitch"),tc=0,tt;
+h1.addEventListener("click",function(){tc++;clearTimeout(tt);tt=setTimeout(function(){tc=0},1500);
+ if(tc>=5){tc=0;var o=h1.firstChild.nodeValue;h1.firstChild.nodeValue="SK0RN1R";h1.setAttribute("data-t","SK0RN1R");egg("titulo","Alias en conflicto: SK0RN1R detectado. Restaurando identidad...");setTimeout(function(){h1.firstChild.nodeValue=o;h1.setAttribute("data-t",o)},1800)}});
+var it;function idle(){clearTimeout(it);it=setTimeout(function(){egg("idle","¿Sigues ahí, choom? Modo AFK detectado.")},60000)}
+["mousemove","keydown","scroll","click","touchstart"].forEach(function(v){addEventListener(v,idle,{passive:true})});idle();
+addEventListener("scroll",function(){if(!got.fondo&&innerHeight+scrollY>=document.documentElement.scrollHeight-6)egg("fondo","Has llegado al final de la red. No hay más ICE por aquí.")},{passive:true});
+document.addEventListener("contextmenu",function(){egg("clicder","Clic derecho detectado. Rastreando... ruta falsa. Tranquilo.")});
+document.addEventListener("dblclick",function(e){if(e.target.closest&&e.target.closest(".card"))egg("gig","Gig aceptado. Recompensa: respeto callejero.")});
+document.addEventListener("visibilitychange",function(){if(document.hidden){document.title="⚠ ¡Vuelve, netrunner!"}else{document.title="Skornir // espacio personal";egg("pestana","Bienvenido de vuelta. Te he guardado la sesión.")}});
+var bar=document.querySelector(".bar i"),bw=68;
+document.querySelector(".bar").addEventListener("click",function(){bw=Math.min(100,bw+8);bar.style.width=bw+"%";
+ if(bw>=100){egg("amenaza","AMENAZA MÁXIMA. Llamando a Trauma Team...");psy(2500);setTimeout(function(){bw=68;bar.style.width="68%"},2500)}});
+console.log("%cSKORNIR","color:#fcee0a;font:700 30px monospace;text-shadow:2px 2px #ff2a6d");
+console.log("%c¿Mirando el código? Me gusta tu estilo. Prueba a escribir hack() aquí.","color:#00f0ff;font:14px monospace");
+window.hack=function(){egg("consola","ACCESO CONCEDIDO. Mentira, pero qué bien suena.");psy(2500);return "ACCESO CONCEDIDO (mentira)"};
+function say(c,lines){var o=$("out"),d=el("div");d.appendChild(el("span",null,"skornir@nightcity:~$ "));d.appendChild(document.createTextNode(c));o.appendChild(d);lines.forEach(function(l){o.appendChild(el("div",null,l))});while(o.children.length>40)o.removeChild(o.firstChild);o.scrollTop=o.scrollHeight}
+$("cmd").addEventListener("keydown",function(e){if(e.key!=="Enter")return;var c=this.value.trim(),l=c.toLowerCase(),r;this.value="";if(!l)return;
+ if(l==="clear"){$("out").innerHTML="";return}
+ if(l==="help")r=["Comandos: help, whoami, ls, cat secreto.txt, sudo, nmap, ping, coffee, matrix, flatline, skorvane, clear, exit","Hay más escondidos. Pulsa ? fuera del terminal para ver cuántos llevas."];
+ else if(l==="whoami")r=["skornir // netrunner en formación"];
+ else if(l==="ls")r=["writeups/  skorvane/  honeypot-lab/  secreto.txt"];
+ else if(l==="cat secreto.txt")r=["El mejor exploit es la curiosidad. "+mark("t-secreto")];
+ else if(l.indexOf("sudo")===0)r=["skornir is not in the sudoers file. Este incidente será reportado. "+mark("t-sudo")];
+ else if(l.indexOf("nmap")===0)r=["Escaneando 127.0.0.1... 1 host activo. Eres tú. "+mark("t-nmap")];
+ else if(l.indexOf("ping")===0)r=["64 bytes: tiempo=2077 ms (modo Night City) "+mark("t-ping")];
+ else if(l==="coffee"||l==="cafe"||l==="café")r=["Combustible cargado. Productividad +50%. "+mark("t-coffee")];
+ else if(l.indexOf("rm")===0)r=["Permiso denegado. Este sistema está protegido por ICE de nivel 9. "+mark("t-rm")];
+ else if(l==="exit")r=["No hay salida. Solo Night City. "+mark("t-exit")];
+ else if(Object.prototype.hasOwnProperty.call(W,l)){W[l]();r=["Ejecutando "+l+"..."]}
+ else r=["comando no encontrado: "+c+". Escribe help."];
+ say(c,r)});
 /* eurodólares */
-var eur=0;$("ed").onclick=function(){eur+=25;this.textContent="€$ "+eur;if(eur===500)toast("Ya puedes pagarte ese cromo. No preguntes de dónde sale.");if(eur===2077)toast("€$ 2077. Eres una leyenda de Night City.")};
+var eur=0;$("ed").onclick=function(){eur+=25;this.textContent="€$ "+eur;if(eur===500)egg("eur500","Ya puedes pagarte ese cromo. No preguntes de dónde sale.");if(eur>=2077&&!this.d){this.d=1;egg("eur2077","€$ "+eur+". Eres una leyenda de Night City.",5000)}};
 /* pulso al hacer clic */
-document.addEventListener("click",function(e){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var r=document.createElement("span");r.className="pulse";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.appendChild(r);setTimeout(function(){r.remove()},500)});
+document.addEventListener("click",function(e){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var r=document.createElement("span");r.className="pulse";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.documentElement.appendChild(r);setTimeout(function(){r.remove()},500)});
 /* konami */
 var K=[38,38,40,40,37,39,37,39,66,65],ki=0;
-document.addEventListener("keydown",function(e){ki=(e.keyCode===K[ki])?ki+1:(e.keyCode===K[0]?1:0);if(ki===K.length){ki=0;document.body.classList.add("psycho");toast("¡CIBERPSICOSIS DETECTADA! Llamando a los de Trauma Team...",5000);setTimeout(function(){document.body.classList.remove("psycho")},5000)}});
+document.addEventListener("keydown",function(e){ki=(e.keyCode===K[ki])?ki+1:(e.keyCode===K[0]?1:0);if(ki===K.length){ki=0;document.body.classList.add("psycho");egg("konami","¡CIBERPSICOSIS DETECTADA! Llamando a los de Trauma Team...",5000);setTimeout(function(){document.body.classList.remove("psycho")},5000)}});
 })();
 </script>
 </body>
